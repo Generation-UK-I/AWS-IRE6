@@ -7,8 +7,6 @@
 - Add, remove, and modify items in a list
 - Apply a number of methods to manipulate or summarise lists
 
----
-
 ## I Also Have Another Cat Named Weasley
 
 <img src="img/happy_weasley.jpg" width="300" />
