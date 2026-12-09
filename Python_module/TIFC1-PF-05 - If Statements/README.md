@@ -213,6 +213,26 @@ if "goodbye" not in text:
     print("'goodbye' is not found in the text.")
 ```
 
+Checking Whether an item is/isn't in a list
+
+```py
+fridge = ['tuna', 'sardines', 'chicken', 'beef']
+favourite_food = 'salmon'
+
+if favourite_food not in fridge:
+    print("We don't have any " + favourite_food + ", I'm sorry!")
+```
+
+```py
+fridge = ['tuna', 'sardines', 'chicken', 'beef', 'salmon']
+favourite_food = 'salmon'
+
+if favourite_food not in fridge:
+    print("We don't have any " + favourite_food + ", I'm sorry!")
+else:
+    print(f"Yay, we have {favourite_food}")
+```
+
 There are many different operators we can use to compare values, they are very versatile and can be used in different use cases and wih different data types.
 
 ## If-Else Statements
@@ -237,8 +257,6 @@ else:
     print(f"You have ordered {food}")
 ```
 
-What happens now?
-
 The else statement provides an alternative action if the condition in the if statement is False (i.e. `food` is not "byriani"). When we provide our input, the if statement runs, but if the comparison is False the first indented line of code is skipped, and the line following the `else` statement is executed instead.
 
 But wait, there's more! We have other items from our scenerio to consider that we might want to introduce different actions for. This is where to 'elif' statement comes in. Take a look at our revised code below:
@@ -254,97 +272,56 @@ else:
     print(f"You have ordered {food}")
 ```
 
-The elif statement stands for "else if." It provides an additional condition to check if the first if condition is False. If the first if condition is False and this elif condition is True (meaning the user input matches "cinnamon roll" in any case), the code inside this elif block action will be executed. If the elif condition is True, this line prints the message: You have ordered a cinnamon roll warmed up!. 
+The elif statement stands for `else if`. It provides an additional condition to check if the first if condition is False, before we get to the `else`.
 
-The else block provides a fallback action if none of the preceding if or elif conditions are True. If both the if and elif conditions are False, the code inside the else block will run. If the user's input does not match either "croissant" or "cinnamon roll," this line prints: This is not available... So I will go home!.
-
-Now, think back to our scenario from the beginning. Let's put our entire scenario together into a single piece of code, adding all the options: 
+You can include as many `elif`s as you want, so the `else` block is often used as a fallback action if none of the preceding `if` or `elif` conditions are `True`. 
 
 ```py
 food = input("What would you like to order? \n")
 
-if food.lower() == 'croissant':
-    print("You have bought a croissant!")
-elif food.lower() == 'cinnamon roll':
-    print("You have ordered a cinnamon roll warmed up!")
-elif food.lower() == ' brownie':
-    print("You have ordered a brownie, warmed up with a scoop of ice cream.")
-elif food.lower() == 'cheese danish':
-    print("You have ordered a cheese danish to go!")
+if food.lower() == 'byriani':
+    print("You have bought a byriani!")
+elif food.lower() == 'spice bag':
+    print("You have ordered a spice bag!")
+elif food.lower() == ' taytos':
+    print("You have ordered Taytos.")
+elif food.lower() == 'butlers hot chocolate':
+    print("You have ordered a Butlers Hot Chocolate to go!")
 else:
-    print("This is not available... So I will go home!")
-```
-In this code we have added more options to emulate the scenario we had before. For each of the different options, we have added another elif statement to create individual actions to execute in the event you choose brownie, cheese danish, or one of the other options. Your else statement is a fallback, so if any other foods are chosen the the else block will be executed, saying that the item is not available. Try running the above code to see how it works, keep notice of the behavior of the code. 
-
-There is so much more we can do with lists though! We can combine it with topics we have learned before, for example!
-
-## Checking Whether an Item is not in a list
-
-```py
-foods = ['tuna', 'sardines', 'chicken', 'beef']
-unhappy_foods = 'avocado'
-
-if unhappy_foods not in foods:
-    print(unhappy_foods + " is not on the list, sorry!")
-```
-
-```py
-foods = ['tuna', 'sardines', 'chicken', 'beef', 'avocado']
-unhappy_foods = 'avocado'
-
-if unhappy_foods not in foods:
-    print(unhappy_foods + " is not on the list, sorry!")
-else:
-    print("Hooray we have it!")
+    print(f"{food.title()} is not available... So I will go home!")
 ```
 
 ## Using if statements with loops and lists
 
-```py
-foods = ['tuna', 'sardines', 'chicken', 'beef', 'avocado']
+It is common to embed an if statement within a for loop so that every item in our iterable can be tested against the if condition.
 
-for food in foods:
-    if food == 'chicken':
-        print(f"I know you don't like chicken, but this is good for you!")
+```py
+fridge = ['tuna', 'sardines', 'chicken', 'beef', 'avocado']
+
+for food in fridge:
+    if food == 'sardines':
+        print(f"I don't like sardines, I'm not eating that!")
     else:
-        print(f"We have {food} in the pantry, let's eat!")
+        print(f"Yummy, I love {food}!")
        
 print("No more food! Goodbye!")
 ```
 
-## Having Multiple Lists!
+## Working with Multiple Lists
 
 ```py
-available_foods = ['tuna', 'sardines', 'halloumi', 'chicken', 'beef', 'salmon', 'avocado']
-disliked_foods = ['chicken', 'beef', 'turkey', 'bacon']
+fridge = ['tuna', 'turkey', 'sardines', 'halloumi', 'chicken', 'beef', 'salmon', 'avocado']
+disliked_foods = ['chicken', 'beef', 'turkey']
 
-for food in available_foods:
+for food in fridge:
     if food in disliked_foods:
-        print(f"I know you don't like this, but it is good for you!!")
+        print(f"I don't like {food}!")
     else:
-        print(f"Yay! We have something you like!")
+        print(f"{food} is delicious!")
        
 print("No more food! Goodbye!")
 ```
 
+---
 
-## Back to Our Code from the Start!
-
-```py
-foods = ['tuna', 'mackerel', 'salmon', 'sardines']
-
-answer = input("What would you like to eat today boys?\n")
-
-if answer.lower() == 'tuna':
-    print(f"Okay, let's have {foods[0]} for dinner!" )
-elif answer.lower() == 'mackerel':
-    print(f"Okay, let's have {foods[1]} for dinner!")
-elif answer.lower() == 'salmon':
-    print(f"Okay, let's have {foods[2]} for dinner!")
-elif answer == foods[3]:
-    print(f"Okay, let's have {foods[3]} for dinner!")
-else:
-    print("Sorry boys! I only have chicken for dinner!")
-```
-
-# Next Up: Complete the Exercises!!
+Next Up: Complete the [Exercises](./exercises/if-statements-exercises.md)
