@@ -244,7 +244,7 @@ print(foods)
 print(len(foods))
 ```
 
-Try modifying the following code to personalise it in any way you wish.
+Try modifying the following code to use as many [list methods](https://www.w3schools.com/python/python_ref_list.asp) as you can.
 
 ```py
 foods = ["tuna", "salmon", "mackerel", "trout"]
