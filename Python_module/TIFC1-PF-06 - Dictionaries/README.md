@@ -9,11 +9,11 @@
 
 ## Introducing Dictionaries
 
-Dictionaries are containers for collections of key value pairs. 
+Dictionaries are containers for collections of key value pairs.
 
 A key value pair (KVP) is just a set of values that are associated with each other. Dictionaries can store an almost limitless amount of pairs.
 
-Although the syntax is a little trickier, dictionaries are quite similar to lists, except each item has two components, the key and value. We can add, remove, edit, and retrieve keys, values, or both. We can also loop through our dictionaries just like lists. 
+Although the syntax is a little trickier, dictionaries are quite similar to lists, except each item has two components, the key and value. We can add, remove, edit, and retrieve keys, values, or both. We can also loop through our dictionaries just like lists.
 
 We declare dictonaries using curly brackets {}
 
@@ -31,7 +31,7 @@ A common use of dictionaries is to represent real world objects, here is one rep
 weasley = {'fur': 'white and ginger', 'eyes': 'yellow', 'toes': 'pink'}
 ```
 
-A variable called `weasley` is declared, and assigned the value of the dictionary.
+A variable called `weasley` is declared, and assigned the *value* of a dictionary object.
 
 It is common to use a new line for each item to give improved readability because the keys all line up - but watch your indentation!
 
@@ -47,7 +47,6 @@ weasley = {
 ### Calling Values from a Dictionary
 
 You can see in the below example the syntax to retrieve values from the dictionary by specifying the key.
-
 
 ```py
 weasley = { 
@@ -89,7 +88,7 @@ print(weasley, noche)
 
 The same syntax can be used to update the value of an existing KVP, as seen below.
 
-### Copying a dictionary 
+### Copying a dictionary
 
 Devil Cat wants a dictionary too...
 
@@ -173,9 +172,9 @@ for key, value in weasley.items():
 
 ### Dictionary Methods
 
-In the previous example we iterates through all of the keys and values in the dictionary by using the `.items()` dictionary method. This required two temporary variables, one for the key and another for the value, of each iteration. 
+In the previous example we iterates through all of the keys and values in the dictionary by using the `.items()` dictionary method. This required two temporary variables, one for the key and another for the value, of each iteration.
 
-You can also iterate through just the keys in a dictionary using `.keys()` or just the values using `.values()`. 
+You can also iterate through just the keys in a dictionary using `.keys()` or just the values using `.values()`.
 
 For these methods you only need to provide one temporary variable.
 
@@ -196,7 +195,7 @@ for value in weasley.values():
 
 Sort your dictionaries using `sorted()`.
 
-Remember to **wrap** your `sorted()` around the dictionary you want to sort! 
+Remember to **wrap** your `sorted()` around the dictionary you want to sort!
 
 ```py
 weasley = { 
@@ -211,7 +210,7 @@ for key in sorted(weasley.keys()):
 
 ## Nesting
 
-You might want to store a list inside a dictionary, or a dictionary inside a list… This is called nesting. 
+You might want to store a list inside a dictionary, or a dictionary inside a list… This is called nesting.
 
 ### A List of Dictionaries
 

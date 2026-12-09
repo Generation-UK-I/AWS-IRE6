@@ -62,4 +62,6 @@ Please work through as many of the following exercises as you’re able to in th
 # CODE HERE
 
 # 9. You have come down ill, send a message to each guest blaming another guest for the cancellation!
+
+# CODE HERE
 ```
