@@ -15,7 +15,7 @@ A key value pair (KVP) is just a set of values that are associated with each oth
 
 Although the syntax is a little trickier, dictionaries are quite similar to lists, except each item has two components, the key and value. We can add, remove, edit, and retrieve keys, values, or both. We can also loop through our dictionaries just like lists.
 
-We declare dictonaries using curly brackets {}
+We declare dictonaries using curly brackets `{ }`
 
 ### Return of the Cats - Weasley, Noche, and... Mr. Bigglesworth?
 
@@ -23,7 +23,7 @@ We've already met Dumb and Dumber, but they also have a friend... some sort of u
 
 <img src="img/cat_trio.jpg" width="600" />
 
-### Creating a Dictionary
+## Creating a Dictionary
 
 A common use of dictionaries is to represent real world objects, here is one representing Weasley.
 
@@ -41,7 +41,6 @@ weasley = {
     'eyes': 'yellow',
     'toes': 'pink'
     }
-
 ```
 
 ### Calling Values from a Dictionary
@@ -74,6 +73,7 @@ weasley = {
     'eyes': 'yellow',
     'toes': 'pink'
     }
+
 noche = {}
 
 weasley['age'] = 1
@@ -86,7 +86,7 @@ noche['age'] = 2
 print(weasley, noche)
 ```
 
-The same syntax can be used to update the value of an existing KVP, as seen below.
+The same syntax can be used to update the value of an existing KVP.
 
 ### Copying a dictionary
 
@@ -106,7 +106,7 @@ weasley = {
     }
 noche = {}
 
-#Add to an existing dictionary
+# Add to an existing dictionary
 weasley['age'] = 1
 
 #Copy an existing dictionary and modify the new one
@@ -133,7 +133,8 @@ print(bigglesworth)
 Remove key value pairs with `del`.
 
 ```py
-...
+... # Elipses are often used in documentation to indicate omitted code to avoid repetition
+
 #Populate an empty dictionary
 noche['fur'] = 'black'
 noche['eyes'] = 'green'
@@ -241,6 +242,14 @@ for cat in cats:
     print(cat)
 ```
 
+To access a value from a dictionary in a list of dictionaries use: `list_of_dicts[index]["key"]`
+
+```py
+...
+
+print(cats[1]["fur"])
+```
+
 ### A List in a Dictionaries
 
 If you want to provide multiple values for a key in your dictionary, you can add the values to a list, and make the list the value for the key.
@@ -249,11 +258,11 @@ If you want to provide multiple values for a key in your dictionary, you can add
 bigglesworth = { 
     'fur': 'none',
     'eyes': 'souls of the damned',
-    'toes': 'cloven hoofs'
+    'toes': 'cloven hoofs',
     'favourite foods': ['joy', 'happiness', 'souls', 'tuna - occasionally']
     }
 
-for food in bigglesworth['favourite foods']:
+for food in bigglesworth['favourite foods']: # Loop through the items in the list related to the key 'favourite foods'
     print(f"Bigglesworth just loves eating {food}")
 ```
 
@@ -275,8 +284,7 @@ cats = {
         'toes': 'pink'
         },
 
-    'bigglesworth' : { 
-        'fur': 'none',
+    'bigglesworth' : {         'fur': 'none',
         'eyes': 'red',
         'toes': 'cloven hoofs'
         }
@@ -287,6 +295,16 @@ for cat_name, cat_info in cats.items():
     print(cat_info)
 ```
 
+Access values in a nested dictionary similary to a list of dictionaries, but we call the key for each layer: `print(cats['layer1key']['layer2key'])`.
+
+```py
+...
+
+print(cats['noche']['eyes'])
+```
+
+*It may be easier to think of it as a layered dictionary rather than nested*.
+
 ## Practice Using Dictionaries
 
-Please complete the dictionary exercises from the repository.
+Please complete the dictionary [exercises](./exercises/dictionaries-exercises.md).
