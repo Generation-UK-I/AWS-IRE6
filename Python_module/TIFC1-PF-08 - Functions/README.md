@@ -6,15 +6,13 @@
 - Understanding the difference between an argument and a parameter
 - Understanding when to use keyword and positional arguments
 
-#### What are Functions?
+### What are Functions?
 
-Functions are blocks of code designed to do a specific job. 
+Functions are blocks of code designed to do a specific job.
 
-#### How do I Use Functions?
+If you want to use the function you have defined, you need to call on the function. You can create functions within your code, or you can also store your functions in different files (modules) and call on them from the main codebase.
 
-If you want to use the function you have defined, you need to call on the function. You can create functions within your code, or you can also store your functions in different files (modules) and call on them from the main codebase. 
-
-#### Why are functions useful?
+### Why are functions useful?
 
 It means that instead of writing out block of the same or similar code several times resulting in lots of duplication, you can write one function and call it as necessary instead. This can help you avoid creating long files which are difficult to work with.
 
@@ -27,7 +25,7 @@ def greet_sausage():
 greet_sausage()
 ```
 
-This is a very simple function, but you can see the important syntax. we define `def` our new function and give it a name, `greet_sausage` in our case. We also have a pair of brackets we'll use shortly, but this function works without anything else. Then to call our function we simply use the name we gave it. 
+This is a very simple function, but you can see the important syntax. we define (`def`) our new function and give it a name, `greet_sausage` in our case. We also have a pair of brackets which we'll use shortly, but this function works without anything else. Then to call our function we simply use the name we gave it.
 
 ### Making it More Useful
 
@@ -47,9 +45,9 @@ So far, when we've written code, we've given that code data to work on, usually 
 
 But the code in a functione only runs when the function is called.
 
-A **Parameter** is a value we can pass through to our function when we call it, and the function can use these values to provide more *functionality*.
+A **Parameter** is a value required by the function when we call it, and the function can use these values to provide more *functionality*.
 
-We specify the required parameter(s), in this case `dog`, in the brackets when we declare the function, when calling a function we need to provide a value for the parameter(s). 
+We specify the required parameter(s), in this case `dog`, in the brackets when we declare the function, when calling a function we need to provide a value for the parameter(s).
 
 The value that we pass through is called an **Argument**. This may seem a bit confusing, but it's because we can call the function over and over again, passing through different *arguments* to the same *parameter*.
 
@@ -65,9 +63,18 @@ greet_sausage('Scout')
 greet_sausage('Frankie')
 ```
 
-To call the function we use it's name and provide any required arguments. Here we call the function twice, each time we pass through a different argument to the `dog` parameter, first `Scout` then `Frankie`. 
+To call the function we use it's name and provide any required arguments. Here we call the function twice, each time we pass through a different argument to the `dog` parameter, first `Scout` then `Frankie`.
 
-This illustrates how the parameter allowed us to make the function more useful. The first function could only say "Hi" to Frankie, but the second one can welcome anyone you provide as an argument.
+This illustrates how the parameter allowed us to make the function more useful. The first function could only say "Hi" to Frankie, but the second one can welcome anyone you provide as an argument. Combining it with an `input()` allows us to welcome anyone we want;
+
+```py
+def greet_sausage(dog):
+    print(f"Hi {dog.title()}")
+
+person = input("What is your name?\n>")
+
+greet_sausage(person)
+```
 
 ## More Complex Functions
 
@@ -75,7 +82,7 @@ We can create more useful functions by providing more parameters and arguments, 
 
 ### Positional Arguments
 
-When using functions with multiple parameters there are a few things to consider. 
+When using functions with multiple parameters there are a few things to consider.
 
 ```py
 def describe_pet(animal_type, pet_name):
@@ -86,11 +93,11 @@ describe_pet('dachshund', 'scout')
 describe_pet('scout', 'dachshund')
 ```
 
-Order matters! When you call a function and provide the necessary arguments, they populate the parameters in the order you provide them, i.e. argument 1 = parameter 1, argument 2 = parameter 2, and so on.
+Order matters! By default, when you call a function and provide the necessary arguments, they populate the parameters in the order you provide them, i.e. argument 1 = parameter 1, argument 2 = parameter 2, and so on.
 
 ### Keyword Arguments
 
-Another way to pass your arguments is to specify the name of the relevant parameter, with this approach the order of your arguments doesn't matter. 
+Another way to pass your arguments is to specify the name of the relevant parameter, with this approach the order of your arguments doesn't matter.
 
 ```py
 def describe_pet(animal_type, pet_name):
@@ -106,16 +113,16 @@ describe_pet(pet_name='scout', animal_type='dachshund')
 You may also provide a default value for a parameter which will be used if an argument is not provided, which could also be useful when the argument will be the same for *most* of the function calls. You can still provide an argument to override the default.
 
 ```py
-def describe_pet(animal_type, pet_name='dachshund'):
+def describe_pet(animal_type, pet_name='Frankie'):
     print("\nI have a " + animal_type + ".")
     print("My " + animal_type + "'s name is " + pet_name.title() + ".")
 
-describe_pet(pet_name='scout')
+describe_pet('dachshund', pet_name='scout')
 ```
 
 ### Return Values
 
-A function doesn’t always have to display its output directly with print statements, instead it can process some data, then return the data back to the main code for further processing. 
+A function doesn’t always have to display its output directly with print statements, instead it can process some data, then return the data back to the main code for further processing.
 
 ```py
 def describe_pet(pet_name, animal_type):
@@ -151,7 +158,7 @@ Here we assign an empty default value to the `pet_last_name` parameter when decl
 
 ## Functions With Other Python Features
 
-Writing functions and calling them on demand as needed is a very common strategy in application development. All of the features we've learned about so far may be utilised as part of your functions. 
+Writing functions and calling them on demand as needed is a very common strategy in application development. All of the features we've learned about so far may be utilised as part of your functions.
 
 ### Functions and Dictionaries
 
@@ -168,6 +175,7 @@ print(dog)
 for x, y in dog.items():
     print(y)
 ```
+
 *There is also a `for` loop to iterate through the items in the returned dictionary - that's just there as a reminder*
 
 ### Functions and Lists
@@ -206,6 +214,7 @@ if not fridge:
 ```
 
 Try to identify the following points in the code above:
+
 - Create a list of foods and an empty list
 - Makes a copy of the list of foods and pass it through when calling the function
 - Eat each item
@@ -215,7 +224,7 @@ Try to identify the following points in the code above:
 
 ### Passing an Arbitrary Number of Arguments
 
-Sometimes you won’t know ahead of time how many arguments a function needs to accept. Fortunately, Python allows a function to collect an arbitrary number of arguments from the calling statement. 
+Sometimes you won’t know ahead of time how many arguments a function needs to accept. Fortunately, Python allows a function to collect an arbitrary number of arguments from the calling statement.
 
 ```py
 def dog_dinner(amount, *meats):
@@ -233,9 +242,9 @@ Notice, we also used both *positional* and *arbitrary* arguments in this example
 
 ### Arbitrary Keyword Arguments
 
-Previously we used *keyword arguments* to pass through values to specific parameters, but sometimes you’ll want to accept an arbitrary number of keyword arguments, and you don't know what parameters would be needed. 
+Previously we used *keyword arguments* to pass through values to specific parameters, but sometimes you’ll want to accept an arbitrary number of keyword arguments, and you don't know what parameters would be needed.
 
-Whereas a single `*` creates an empty tuple hold your items, double `**` makes an empty dictionary and adds your keyword arguments as keys and values.
+Whereas a single `*` creates an empty tuple to hold your items, double `**` makes an empty dictionary and adds your keyword arguments as keys and values.
 
 ```py
 def build_profile(first, last, **user_info):
@@ -247,7 +256,7 @@ new_user = build_profile('Antony', 'Foy', Age=41, Height="6'", Location='Manches
 print(new_user)
 ```
 
-In this case a collection of keyword arguments are passed through, which are then added to a `user_info` dictionary, which is created when you call the function. The function then adds the positional arguments `first` and `last` into the dictionary too, but this is just to give you a syntax reminder. There's no reason they couldn't just be added straight to the dictionary as keyword arguments like all of the others. 
+In this case a collection of keyword arguments are passed through, which are then added to a `user_info` dictionary, which is created when you call the function. The function then adds the positional arguments `first` and `last` into the dictionary too, but this is just to give you a syntax reminder. There's no reason they couldn't just be added straight to the dictionary as keyword arguments like all of the others.
 
 ## Modules
 
@@ -267,7 +276,7 @@ This example calls a function called `my_function` from a module called `my_modu
 
 ### Importing Specific Functions
 
-If you don't need to import all of the functions in a module, you can just import the function you need. 
+If you don't need to import all of the functions in a module, you can just import the function you need.
 
 ```py
 from my_module import my_function
@@ -293,9 +302,10 @@ from my_module import my_function as mf
 
 mf('argument1', 'argument2')
 ```
+
 ---
 
-If you've followed all of this then great job. Writing and using functions is a crucial part of app' development and the logic of what we've covered applies to many different languages. 
+If you've followed all of this then great job. Writing and using functions is a crucial part of app' development and the logic of what we've covered applies to many different languages.
 
 To understand the value of functions a bit more, consider you are programming a game. You want you character to be able to move forward, backward, left, right; You want to jump, duck, interact with things you're pointing at; Pretty much everything you want to do in the game could be a function in your code, which is called when the player presses the appropriate button.
 
