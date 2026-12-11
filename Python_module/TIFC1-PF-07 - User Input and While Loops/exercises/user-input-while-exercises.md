@@ -8,6 +8,8 @@ Please work through as many of the following exercises as you’re able to in th
 
 1. A movie theater charges different ticket prices depending on a person’s age. If a person is under the age of 3, the ticket is free; if they are between 3 and 12, the ticket is $10; and if they are over age 12, the ticket is $15. Write a loop in which you ask users their age, and then tell them the cost of their movie ticket. Ensure that your code runs indefinitely, until you choose to quit.
 
+1. Define a password in a variable, use a while loop to prompt for the user to enter a password, and if it matches the variable print a message saying "login successful", but if they enter the wrong password more than three times the loop breaks, with a message saying "unsuccessful login, account locked"
+
 ## Stretch and Challenge
 
 1. Write an app that guides the user through ordering a pizza.
