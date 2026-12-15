@@ -2,3 +2,6 @@ tuna
 chicken
 beef
 salmon
+smoked trout
+eggs
+venison
