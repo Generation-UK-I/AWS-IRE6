@@ -143,7 +143,7 @@ A simple way to do this is storing your data in a json module.
 
 ### JSON Modules
 
-The json module allows you to dump simple Python data structures into a file and load the data from that file the next time the program runs.
+The json module allows you to dump simple Python data structures like lists and dictionaries into a file, and load the data from that file the next time the program runs.
 
 This data can also be used across different programs, because JSON is easily readable, and is a common method for making data transportable.
 
@@ -229,4 +229,4 @@ with open(filename, 'w') as obj:
 
 ## Practice
 
-Now practice implementing the skills demonstrating here by completing the associated [exercises](./exercises/Files%20and%20Exceptions.md).
+Now practice implementing the skills demonstrating here by completing the associated [exercises](./exercises/Files_and_Exceptions.md).
